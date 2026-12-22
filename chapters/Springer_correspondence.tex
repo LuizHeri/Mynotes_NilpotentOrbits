@@ -106,39 +106,7 @@ So $[\fr{a},\fr{a}]=0$ is a polynomial condition on the coordinate functions of 
         \end{equation}
     \end{theorem}
 
-    The hard part of the above theorem is to show that $W\to \{B-\text{ orbits on }\mathcal{B}\}$ is a bijection. 
-    \begin{theorem}
-        Let $X$ be a smooth, projective algebraic variety and consider an algebraic action $\phi:\bbC^\times\times X\to X$. 
-        Then this action has at least one fixed point: For any point $x\in X$
-        $\lim_{z\to 0}\phi_z(x), \lim_{z\to\infty}\phi_z(x)$ are fixed by $\bbC^*$. Denote by $W$ be the set of 
-        fixed point of the action of $\bbC^*$ on $X$ and assume it to be finite. Furthermore, denote 
-        $X_w = \{x\in X:\lim_{z\to0}\phi_z(x)=w\}$, where $w\in W$. Then we have 
-        \begin{itemize}
-            \item[(1)] $X=\coprod_{w\in W}X_w$ is a decomposition of $X$ into smooth locally closed algebraic subvarieties;
-            \item[(2)] There are natural isomorphisms of algebraic varieties $X_w\cong T_w(X_w) = T_w^+X$ which 
-            commute with the $\bbC^*-$action.
-        \end{itemize} 
-    \end{theorem}
-    As an example, we take the action $\bbC^*\times \bbP^1\to \bbP^1:(z,[x_0,x_1])\mapsto [x_0,zx_1]$. On chart $U_0$ we have
-    $\varphi_0\phi_z\varphi_0^{-1}(x)=\varphi_0([1,zx])=zx$. The only fixed point is $x=0$ at this chart. We see that 
-    the fixed points for the action of $\bbC^*$ is $0=[1,0]$ and $\infty=[0,1]$, i.e., $W=\{0,\infty\}$. 
-    At the level of tangent spaces we have 
-    \begin{center}
-        \begin{tikzcd}
-            T_0\bbP^1\arrow[r]\arrow[d]&T_0\bbP^1\arrow[d]&   &T_\infty\bbP^1\arrow[r]\arrow[d]&T_\infty\bbP^1\arrow[d]\\
-            T_{0}\arrow[r,swap,"z\cdot"]U_0&T_{0}U_0&
-            &T_{\infty}U_1\arrow[r,swap,"z^{-1}\cdot"]&T_{\infty}U_1
-        \end{tikzcd}
-    \end{center}
-    Therefore 
-    \begin{equation}
-        \begin{aligned}
-            &T_0^+\bbP^1=\bbC,\; T_0^{-}\bbP^1 = 0\\
-            &T_\infty^+\bbP^1=0,\; T_\infty^{-}\bbP^1 = \bbC
-        \end{aligned}
-    \end{equation}
-    Furthermore $X_0=\bbC$ and $X_\infty=\{\infty\}$ which are locally closed algebraic subvarieties.\par 
-
+   
     \TODO proof of theorem 3.1.9 in~\cite{chriss1997representation}. 
     (Here is some sketch to come back latter):
 
@@ -148,7 +116,7 @@ So $[\fr{a},\fr{a}]=0$ is a polynomial condition on the coordinate functions of 
         of the vector field on $\mathcal{B}$ associated to $x\in\fr{g}$ implies that 
         $x\in\fr{b}$. This follows because 
         \begin{equation}
-            \frac{d}{dt}\bigg|_{t=0}\Ad_{\exp(tx)}(\fr{b})=0\iff [x,\fr{b}]=\fr{b}\iff x\in\fr{b}
+         x_{\fr{g}}(\fr{b}) =  \frac{d}{dt}\bigg|_{t=0}\Ad_{\exp(tx)}(\fr{b})=0\iff [x,\fr{b}]=\fr{b}\iff x\in\fr{b}
         \end{equation}
         because $\fr{b}$ is a maximal solvable subalgebra, so $\fr{b}+\bbC x = \fr{b}$.
         Furthermore,
@@ -232,8 +200,8 @@ $\tilde{\fr{g}}=\{(x,gB)\in\fr{g}\times G/B: \Ad_{g^{-1}}(x)\in\fr{b}\}$. Also, 
         &\psi:\fr{g}\times G\to \fr{g}: (x,g)\mapsto \Ad_{g^{-1}}(x)
     \end{split}
 \end{equation}
-Then $\varphi^{-1}(\tilde{g})=\psi^{-1}(\fr{b})$ is closed and since $\varphi$ is an open map 
-\textcolor{red}{(verify this)} we obtain that $\tilde{\fr{g}}$ is closed.
+Then $\varphi^{-1}(\tilde{g})=\psi^{-1}(\fr{b})$ is closed and since $\varphi$ is an open map (because it's a $G-$equivariant map) 
+we obtain that $\tilde{\fr{g}}$ is closed.
 
 \begin{remark}
     Let $X$ be an algebraic variety. Then, a surjective map $\pi: E\to X$ is a vector bundle of rank $r$ if 
@@ -259,10 +227,12 @@ $q(s(gB))=gB$ means that $s(gB)B=gB$, so $\Ad_{s(gB)}(\fr{b})=\Ad_g(\fr{b})$.
     \begin{equation}
         \begin{split}
             &U_0=\{a\neq0\}\to G:(1:z)\mapsto \left(\begin{smallmatrix}1&0\\z&1\end{smallmatrix}\right)\\
-            &U_1={c\neq0}\to G: (w:1)\mapsto \left(\begin{smallmatrix}w&-1\\1&0\end{smallmatrix}\right)
+            &U_1=\{c\neq0\}\to G: (w:1)\mapsto \left(\begin{smallmatrix}w&-1\\1&0\end{smallmatrix}\right)
         \end{split}
     \end{equation}
 \end{example}
+
+
 
 We also define the map $\mu:\tilde{\fr{g}}\to \fr{g}$ to be the projection in first coordinate. We denote 
 $\mu^{-1}(x)=\{x\}\times\callB_x$, so $\callB_x=\{\fr{b}:\fr{b}\ni x\}$. It satisfies two properties 
@@ -416,8 +386,65 @@ we divide the proof in some steps.
 \begin{example}
     \TODO calculate $F_{\lambda,k}$ for $\fr{g}=\fr{sl}_2$.
 \end{example}
+
+The proof given in~\cite{chriss1997representation} goes as follows.
+
+\begin{proof}
+    Recall the isomorphism $G\times_B\fr{b}\cong\widetilde{\fr{g}}:(g,u)\mapsto (gB,\Ad_g(u))$, so under this identification we have.
+    \begin{equation}
+       \nu: \widetilde{\fr{g}}\cong G\times_B\fr{b}\rightarrow \fr{b}/\fr{n} \cong \fr{h}: (g,u)\mapsto u\mod\fr{n}.
+    \end{equation}
+    The induced morphism $\mu:\widetilde{\fr{g}}^{\text{sr}}\to\fr{g}^{\text{sr}}$ has the following property. For each $x\in\fr{g}^{\text{sr}}$, there is 
+    a free $W$ action on $\mu^{-1}(x)$. Take $\fr{b}\in\mu^{-1}(x)$ and $\fr{h}=Z_{\fr{g}}(x)\subset \fr{b}$. Then $(\fr{g},\fr{h})$ defines a Weyl group 
+    $W$, which acts on $\mu^{-1}(x)$ by redefining the set of positive roots. For example, for $\fr{g}=\fr{sl}_2$ 
+    and $x=h=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$, we have the induced $W=\{1,s\}$, where $s$ permute 
+    the Borel subgroups $\left\{\left(\begin{smallmatrix}*&*\\0&*\end{smallmatrix}\right)\right\}\leftrightarrow 
+    \left\{\left(\begin{smallmatrix}*&0\\ *&*\end{smallmatrix}\right)\right\}$. As above, the harder part was to prove that the restriction is a surjective map.
+    Let $P\in\bbC[\fr{h}]^W$ and $\widetilde{P}=\nu^*P\in\callO(G\times_B\fr{b})$. Then $\widetilde{P}|_{\widetilde{\fr{g}}^{\text{sr}}} \in K(\widetilde{\fr{g}}^{\text{sr}})^W$, 
+    because $\nu$ is a $G-$equivariant map and $P$ is $W-$invariant by hypothesis. Now, the map 
+    $\widetilde{\fr{g}}^{\text{sr}}\to \fr{g}^\text{sr}$ is a Galois covering with Galois group $W$. This means that this map looks like 
+    $\widetilde{\fr{g}^{\text{sr}}}\to \widetilde{\fr{g}}^{\text{sr}}/W$.
+
+    A general property of Galois coverings is the following. Suppose that 
+    $\mu:\hat{X}\to X$ is a Galois covering, then the field extension $K(\hat{X})|\mu^*K(X)$ is a Galois extension with Galois group 
+    $\text{Gal}(K(\hat{X})|\mu^*K(X))=W$, so $K(\hat{X})^W=\mu^*K(X)$. Therefore, there exists $R\in K(\fr{g}^{\text{sr}})$, such that 
+    $\mu^*R = \widetilde{P}|_{\widetilde{\fr{g}^{\text{sr}}}}$. It happens that $R\in\bbC[\fr{g}]$ and if 
+    $X\in\fr{h},g\in\widetilde{\fr{g}}$ is such that $\mu(g)=X$, then 
+    \begin{equation}
+        P(X) = P(\nu(g)) = \widetilde{P}(g) = R(X).
+    \end{equation}
+    So $R\mapsto P$, under the inverse morphism $\bbC[\fr{h}]^W\to \bbC[\fr{g}]^G$.
+ \end{proof}
+
+Remember the correspondence:
+\begin{center}
+    \begin{tikzcd}
+       \left\{\begin{matrix}
+        \text{Affine algebraic varieties}\\
+        X
+        \end{matrix}\right\}\arrow[r, leftrightarrow]  & \left\{\begin{matrix}
+        \text{Finitely generated, reduced }\\
+        k-\text{algebras }A
+        \end{matrix}\right\}\\ 
+        X\arrow[r,mapsto] & k[X]\\
+        V(I) &  k[x_1,\dots, x_n]/I\arrow[l,mapsto]
+    \end{tikzcd}
+\end{center}
+We observe that any finitely generated $k-$algebr $A$ is of the form $k[x_1,\dots,x_n]/I$ and $A$ is reduced if and only if $I$ is radical, i.e., 
+$\sqrt{I}=I$. By Nullstellensatz, we see that $IV(I) = I$. In this context we write $\text{Specm}(A) = V(I)$. Furthermore, we have another identification
+\begin{equation}
+    V(I)\ni a\mapsto \frac{(x_1-a_1,\dots,x_n-a_n)}{I}\in\text{Specm}(A).
+\end{equation}
+We observe that $a\in V(I)\iff \fr{m}_a\supset I$, so the above correspondence makes sense. If $G$ is a finite group and 
+$X$ is a $G$-variety, then we define $X/G$ is in bijection with $\text{Specm}(k[X]^G)$, because 
+$\pi^{-1}(\fr{m}_x\cap k[X]^G)= G\cdot x$. Observe that the action of $G$ on 
+$k[X]$ is given by $\psi_g^*$, where $\psi_g:X\to X:x\mapsto g\cdot x$. Now, we have a morphism 
+$\pi:X\to\text{Specm}(k[X]^G):x\mapsto \fr{m}_X\cap k[X]^G$. Furthermore, the extension $k[X]\supset k[X]^G$ is integral: if $f\in k[X]$, then it's a 
+root of the polynomial $\prod_{g\in G}(T-g\cdot f)\in k[X]^G[T]$. So by going up/down, we can prove that $\dim k[X] = \dim k[X]^G$ and 
+$\dim(X/G)=\dim X$ (we will write $X/G=\text{Specm}(k[X]^G)$).
+
 It's a fact that $\bbC[\fr{h}]^W$ is a free polynomial algebra (think the case of $\fr{sl}_n$ where we get the ring 
-of symmetric polynomials), so $\text{Specm}(\bbC[\fr{h}]^W)$ is an affine plane. The inverse morphism 
+of symmetric polynomials), so $\fr{h}/W=\text{Specm}(\bbC[\fr{h}]^W)$ is an affine plane. The inverse morphism 
 $\bbC[\fr{h}]^W\to \bbC[\fr{g}]^G\hookrightarrow \bbC[\fr{g}]$, induces a morphism of algebraic varieties 
 \begin{equation}
     \rho: \fr{g}\to \text{Specm}(\bbC[\fr{h}]^W).
@@ -431,17 +458,95 @@ Now, consider the diagram of $\bbC-$algebras
     \end{tikzcd}
 \end{center}
 It's a fact that this is a commutative diagram (see lemma 3.1.42 of \cite{chriss1997representation}). This induces a 
-commutative diagram 
+commutative diagram called Grothendiek's simultaneous resolution.
     \begin{center}
         \begin{tikzcd}
             &\tilde{\fr{g}}\arrow[dl,swap,"\mu"]\arrow[dr,"\nu"]& \\
         \fr{g}\arrow[dr,swap,"\rho"]&&\fr{h}\arrow[dl,"\pi"]\\
-        &\text{Specm}(\bbC[\fr{h}]^W)&
+        &\fr{h}/W&
         \end{tikzcd}
     \end{center}
 \textcolor{red}{Can we find an elementary way to prove the commutativity of the above diagram?}
 
+\begin{example}
+    Let $\fr{g}=\fr{sl}_n$. Remember that if $X$ is an algebraic variety and $Y$ is an affine algebraic variety, then a morphism 
+    $h\in\Hom_{k\text{-alg}}(k[Y],\callO(X))$ defines a morphism $\varphi:X\to Y$ as follows. Let $k[Y]=k[X_1,\dots,X_n]/I$, then 
+    write $\xi_i = h(\bar{X}_i)$. We define $\varphi(x)=(\xi_1(x),\dots,\xi_n(x))$.\par 
+
+    Now rememember that we have an isomorphism $\callB \cong \callF(\bbC^n)$, the variety of complete flags of $\bbC^n$. So we identify 
+    $\widehat{\fr{g}} \cong \{(x,F)\in\fr{g}\times\callF: x(F_i)\subset F_i\}$. Furthermore, if we choose 
+    $\fr{h} = \fr{g}\cap \{\text{diagonal matrices}\}$, then we can identify $\fr{h}=\{(x_1,\dots,x_n):\sum_i x_i=0\}$. Now, if we choose 
+    $\fr{b}$ to be the set of upper triangular matrices in $\fr{sl}_n$, we get 
+    $\nu: x\mapsto x_s\in\fr{h}$. Now it remains to calculate the maps 
+    \begin{equation}
+        \pi:\fr{h}\to \fr{h}/W \text{ and }\rho:\fr{g}\to \fr{h}/W.
+    \end{equation}
+    The morphism $\pi$ is induced by the inclusion $\bbC[\fr{h}]^W\to \bbC[\fr{h}]$. Remember the definition of elementary symmetric polynomials 
+    in $n-$variables: 
+    \begin{equation}
+        e_k(X)=\sum_{1\leq \alpha_1<\cdots<\alpha_k\leq n}X^\alpha\in \bbC[X_1,\dots,X_n].
+    \end{equation}
+    Then, since $\fr{h}=V(e_1)$, we have $\bbC[\fr{h}]=\bbC[X_1,\dots,X_n]/(e_1)$. The choice of Cartan induces an isomorphism 
+    $W\cong S_n$, where $S_n$ acts on $\fr{h}$ by permuting the coordinates. Therefore 
+    \begin{equation}
+        \bbC[\fr{h}]^W = \frac{\bbC[e_1,\dots,e_n]}{(e_1)}\cong \bbC[e_2,\dots,e_n]
+    \end{equation}
+    and the inclusion is $\bbC[\fr{h}]^W\ni e_n\mapsto e_n + (e_1)\in\bbC[\fr{h}]$. Therefore, we have 
+    $\fr{h}/W\cong \bbC^{n-1}$, with $\pi:\fr{h}\to \fr{h}/W:(x_1,\dots,x_n)\mapsto (e_2(x),\dots, e_n(x))$. Now, we have a triangular 
+    decomposition $\fr{g} = \fr{g}_-\oplus\fr{h}\oplus\fr{g}_+$, so $\bbC[\fr{g}]=\bbC[\fr{h}]\oplus\bbC[\fr{g}_-\oplus\fr{g}_+]$. Then 
+    we have 
+    \begin{equation}
+        \rho^*:\bbC[e_2,\dots,e_n]\to \bbC[\fr{g}]:e_i\mapsto \bar{e}_i\otimes 1
+    \end{equation}
+    so $\rho(x) = (e_2(x_s),\dots, e_n(x_s))$. So we verify that $\pi\circ \nu = \rho\circ\mu$. In \cite{chriss1997representation}, 
+    it's made an identification $\fr{h}/W\cong \bbC[\lambda]_{n-1}$ through the map 
+    $\{x_1,\dots,x_n\}\mapsto \lambda^n-\prod_{i=1}^n(\lambda-x_i)$.
+\end{example}
+
 \section{Nilpotent cone}
+Recall that if $p\in M =T^*Q$ and $q = \pi(p)\in Q$. Then the canonical 1-form  $\alpha\in\Omega^1(M)$ is defined by 
+\begin{equation}
+    \alpha_P(X) = p(\pi_{*,p}X),\;X\in T_pM.
+\end{equation}
+If $Q$ is a $G-$manifold, then we can lift the action to $M$. So $M$ is a $G-$manifold such that $g^*\alpha = \alpha$.
+We define a moment map $\mu: M\to \fr{g}^*$ by $\langle\mu,u\rangle = \iota_{u_M}(\alpha)$.
+
+Now let $P\subset G$ be a closed subgroup. Then $P$ acts on the trivial bundle $G\times \fr{g}$ by $p\cdot (g,u) = (gp^{-1},\Ad_p(u))$. We denote 
+the associated quotient space by $G\times_P\fr{g}$. We then have an isomorphism 
+\begin{equation}
+    G\times_P\fr{g}\to  G/P\times \fr{g}:(g,u)\mapsto (gP,\Ad_g(u)).
+\end{equation}
+Now, the left action of on $G/P$ induces a surjective morphism $G/P\times \fr{g}\to T(G/P):(gP,u)\mapsto u_{G/P}(gP)$ with kernel 
+$E=\{(gP,u):\Ad_{g^{-1}}(u)\in\fr{p}\}\cong G\times_P\fr{p}$. Then we see that 
+\begin{equation}
+  G\times_P(\fr{g}/\fr{p}) \cong \frac{G\times_P\fr{g}}{G\times_P\fr{b}} \cong T(G/P)
+\end{equation}
+and we complete the diagram.
+\begin{center}
+    \begin{tikzcd}
+       {(G/P)}\times\fr{g}\arrow[rr]\arrow[dd] &&T{(G/P)}&\\ 
+        &\textcolor{red}{{(gP,u)}}\arrow[rr,mapsto,red]\arrow[dd,mapsto,red]&&\textcolor{red}{u_{G/P}(gP)}\\
+        G\times_P{(\fr{g}/\fr{p})}\arrow[uurr,swap,bend right = 30,"\cong"]&&&\\
+        &\textcolor{red}{{(g,\Ad_{g^{-1}}(u)+\fr{p})}}\arrow[uurr,mapsto,red]&&
+    \end{tikzcd}
+\end{center}
+Therefore we have an associated isomorphism 
+\begin{equation}
+    G\times_P(\fr{b}^\perp)\to T^*(G/P): (g,\lambda)\mapsto \widetilde{\lambda}_{gP}
+\end{equation}
+where $\widetilde{\lambda}_{gP}(u_{G/P}(gP))=\lambda(\Ad_{g^{-1}}(u))=\Ad_g^{*}\lambda(u)$. Now we see that 
+\begin{equation}
+    \begin{split}
+        \langle \mu(\widetilde{\lambda}_{gP}),u\rangle &=\iota_{U_{T(G/P)}}\alpha(\widetilde{\lambda}_{gP})\\
+        &=\alpha_\lambda(u_{T(G/P)}(\widetilde{\lambda}_{gP}))\\
+        &=\widetilde{\lambda}_{gP}(\pi_{*,\widetilde{\lambda}_{gP}}u_{T(G/P)}(\widetilde{\lambda}_{gP}))\\
+        &=\widetilde{\lambda}_{gP}(u_{G/P}(gP))\\
+        &=\lambda(\Ad_{g^{-1}}(u))\\
+        &=\Ad_g^*(\lambda)(u)
+    \end{split}
+\end{equation}
+so $\mu(\widetilde{\lambda}_{gP})=\Ad_{g}^*(\lambda)$. 
+
 Let $\callN$ be the affine variety of nilpotent elements of $\fr{g}$. It's affine because it's 
 defined by the polynomial equation $\ad(X)^{n}=0,\;n=\dim(\fr{g})$.
 We define 
@@ -449,12 +554,29 @@ We define
     \widetilde{\callN} = \mu^{-1}(\callN) = \{(x,\fr{b})\in \callN\times\callB: x\in\fr{b}\}.
 \end{equation}
 We define $G\times_{B}\fr{b} = G\times \fr{b} / B$, where the $B$-action is defined by 
-$b(g,x) = (gb^{-1},\Ad_b(x))$. With this action, we have an isomorphism 
+$b\cdot(g,x) = (gb^{-1},\Ad_b(x))$. With this action, we have an isomorphism 
 \begin{equation}
-    G\times_{B}\fr{b} \overset{\cong}{\to}\widetilde{\fr{g}}:(g,x)\mapsto (\Ad_g(x),gB).
+    G\times_{B}\fr{b} \overset{\cong}{\to}\widetilde{\fr{g}}:(g,x)\mapsto (gB,\Ad_g(x)).
 \end{equation}
 In the same way, we have $\widetilde{\callN} \cong G\times_B\fr{n}$ where $\fr{n}=[\fr{b,\fr{b}}]$ is the nilradical 
-of $\fr{b}$.
+of $\fr{b}$. Furthermore, if we choose an invariant form on $\fr{g}$, then we identify through $\fr{g}\to\fr{g}^*$ the subspaces $\fr{n}\cong \fr{b}^\perp$.
+With this identification, we have 
+\begin{center}
+    \begin{tikzcd}
+        \widetilde{\callN}\arrow[r]&G\times_B\fr{n}\arrow[r]&G\times_B\fr{b}^\perp\arrow[r]&T^*\callB\\
+        (gP,u)\arrow[r,mapsto] &(g,\Ad_{g^{-1}}(u))\arrow[r,mapsto]&(g,(\Ad_{g^{-1}}(u),\cdot))\arrow[r,mapsto]& \widetilde{(\Ad_{g^{-1}}(u),\cdot)}_{gP}
+    \end{tikzcd}
+\end{center}
+Then we see that the following diagram commutes:
+\begin{center}
+    \begin{tikzcd}
+        (gP,u)\arrow[rrr,mapsto]\arrow[ddd,mapsto]&&&(g,(\Ad_{g^{-1}}(u),\cdot))\arrow[ddd,mapsto]\\
+        &\widetilde{\callN}\arrow[r]\arrow[d,two heads,"\mu"]&G\times_B\fr{b}^\perp\arrow[d,"\mu"]&\\
+        &\callN\arrow[r]&\fr{g}^*&\\
+        u\arrow[rrr,mapsto]&&&(u,\cdot)
+    \end{tikzcd}
+\end{center}
+So, with the identification $T^*\callB\cong\widetilde{\callN}$, the moment map $\mu:\widetilde{\callN}\to \callN$ is just the projection.
 
 \begin{example}
     Let $\fr{g}=\fr{sl}_n$, then $X=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)\in\callN$ 
@@ -492,19 +614,29 @@ must be irreducible.\qed
 
 \begin{dang}
     \begin{proposition}
-        The complex manifold $\widetilde{\callN}\cong G\times_B\fr{n}$ is an irreducible algebraic 
-        variety. 
+        We have $\widetilde{\callN}\cong T^*\callB$, so $\widetilde{\callN}$ is a smooth, irreducible algebraic variety of dimension 
+        $2\dim\fr{n}$.
     \end{proposition}
 \end{dang}
-Proof: We have that $\widetilde{\callN} \subset G\times \fr{n}$ is closed. Furthermore, the map 
-$G\times\fr{n}\to \widetilde{\callN}:(g,X)\mapsto (gB,\Ad_g(X))$ is surjective. \qed
+Proof: The map $G\times\fr{n}\to \widetilde{\callN}:(g,X)\mapsto (gB,\Ad_g(X))$ is surjective, so $\widetilde{\callN}$ is irreducible. The rest of the statement 
+was proved below.\qed
 
 \begin{dang}
     \begin{proposition}
         We have $\dim\callN = \dim(\fr{g})-\text{Rank}(\fr{g})$.
     \end{proposition}
 \end{dang}
-Proof: This follows because of the fact that the principal (or regular) nilpotent orbit is dense in $\callN$.\qed
+Proof: First we observe that $\callN = \rho^{-1}(0)$. In fact, if $x\in \callN$, then let $(x,\fr{b})\in \widetilde{\callN}$, so 
+$x\in [\fr{b},\fr{b}]$ (the nilradical of $\fr{b}$). Then $\nu(x,\fr{b})=0$ and $\rho(x)=\rho\mu(x,\fr{b})=\pi\nu(x,\fr{b})=0$. Conversely, if 
+$x\in\rho^{-1}(0)$, let $(x,\fr{b})\in\mu^{-1}(x)$. Then we see that $\rho(x)=\pi\mu(x,\fr{b})=0$. But $\pi^{-1}(0)=\{0\}$ because 
+$\{0\}$ is a single orbit for the $W-$action on $\fr{h}$. Therefore $\mu(x+[\fr{b},\fr{b}])=0$, which means that $x\in[\fr{b},\fr{b}]$ and 
+$x\in\callN$. Now, the surjectivity of the moment map (rememember that each nilponent element is in the nilradical of 
+some Borel subalgebra) $\mu:\widetilde{\callN}\to \callN$ implies that 
+$2\dim\fr{n}=\dim \widetilde{\callN}\geq \dim\callN$. Conversely, since $\callN=\rho^{-1}(0)$, we have 
+\begin{equation}
+    \dim \fr{g} - \dim\callN \geq \dim (\fr{h}/W) - \dim \{0\} = \dim \fr{h}
+\end{equation}
+Therefore $\dim\callN \leq \dim\fr{g} - \text{Rank}(\fr{g})=2\dim\fr{n}$.\qed
 
 \begin{dang}
     \begin{proposition}

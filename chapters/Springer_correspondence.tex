@@ -430,7 +430,7 @@ Remember the correspondence:
         V(I) &  k[x_1,\dots, x_n]/I\arrow[l,mapsto]
     \end{tikzcd}
 \end{center}
-We observe that any finitely generated $k-$algebr $A$ is of the form $k[x_1,\dots,x_n]/I$ and $A$ is reduced if and only if $I$ is radical, i.e., 
+We observe that any finitely generated $k-$algebra $A$ is of the form $k[x_1,\dots,x_n]/I$ and $A$ is reduced if and only if $I$ is radical, i.e., 
 $\sqrt{I}=I$. By Nullstellensatz, we see that $IV(I) = I$. In this context we write $\text{Specm}(A) = V(I)$. Furthermore, we have another identification
 \begin{equation}
     V(I)\ni a\mapsto \frac{(x_1-a_1,\dots,x_n-a_n)}{I}\in\text{Specm}(A).
@@ -447,7 +447,7 @@ It's a fact that $\bbC[\fr{h}]^W$ is a free polynomial algebra (think the case o
 of symmetric polynomials), so $\fr{h}/W=\text{Specm}(\bbC[\fr{h}]^W)$ is an affine plane. The inverse morphism 
 $\bbC[\fr{h}]^W\to \bbC[\fr{g}]^G\hookrightarrow \bbC[\fr{g}]$, induces a morphism of algebraic varieties 
 \begin{equation}
-    \rho: \fr{g}\to \text{Specm}(\bbC[\fr{h}]^W).
+    \rho: \fr{g}\to \fr{h}/W.
 \end{equation}
 Now, consider the diagram of $\bbC-$algebras 
 \begin{center}
@@ -493,14 +493,18 @@ commutative diagram called Grothendiek's simultaneous resolution.
     \end{equation}
     and the inclusion is $\bbC[\fr{h}]^W\ni e_n\mapsto e_n + (e_1)\in\bbC[\fr{h}]$. Therefore, we have 
     $\fr{h}/W\cong \bbC^{n-1}$, with $\pi:\fr{h}\to \fr{h}/W:(x_1,\dots,x_n)\mapsto (e_2(x),\dots, e_n(x))$. Now, we have a triangular 
-    decomposition $\fr{g} = \fr{g}_-\oplus\fr{h}\oplus\fr{g}_+$, so $\bbC[\fr{g}]=\bbC[\fr{h}]\oplus\bbC[\fr{g}_-\oplus\fr{g}_+]$. Then 
+    decomposition $\fr{g} = \fr{g}_-\oplus\fr{h}\oplus\fr{g}_+$, so $\bbC[\fr{g}]=\bbC[\fr{h}]\otimes\bbC[\fr{g}_-\oplus\fr{g}_+]$. Then 
     we have 
     \begin{equation}
         \rho^*:\bbC[e_2,\dots,e_n]\to \bbC[\fr{g}]:e_i\mapsto \bar{e}_i\otimes 1
     \end{equation}
     so $\rho(x) = (e_2(x_s),\dots, e_n(x_s))$. So we verify that $\pi\circ \nu = \rho\circ\mu$. In \cite{chriss1997representation}, 
     it's made an identification $\fr{h}/W\cong \bbC[\lambda]_{n-1}$ through the map 
-    $\{x_1,\dots,x_n\}\mapsto \lambda^n-\prod_{i=1}^n(\lambda-x_i)$.
+    $\{x_1,\dots,x_n\}\mapsto \lambda^n-\prod_{i=1}^n(\lambda-x_i)$. The idea is to compose $\rho$ with the linear map
+    $\bbC^{n-1}\to \bbC[\lambda]_{n-1}:(a_1,\dots,a_{n-1})\mapsto -a_1\lambda^{n-1}-\cdots -a_{n-1}$ and rememember that 
+    \begin{equation}
+        \prod_{i=1}^n(\lambda-x_i) = \sum_{i=0}^n e_i(x)\lambda^{n-i}.
+    \end{equation}
 \end{example}
 
 \section{Nilpotent cone}
@@ -531,13 +535,13 @@ and we complete the diagram.
     \end{tikzcd}
 \end{center}
 Therefore we have an associated isomorphism 
-\begin{equation}
+\begin{equation}\label{equation: isomorphism G x_P b(perp) to T*(G/B)}
     G\times_P(\fr{b}^\perp)\to T^*(G/P): (g,\lambda)\mapsto \widetilde{\lambda}_{gP}
 \end{equation}
 where $\widetilde{\lambda}_{gP}(u_{G/P}(gP))=\lambda(\Ad_{g^{-1}}(u))=\Ad_g^{*}\lambda(u)$. Now we see that 
 \begin{equation}
     \begin{split}
-        \langle \mu(\widetilde{\lambda}_{gP}),u\rangle &=\iota_{U_{T(G/P)}}\alpha(\widetilde{\lambda}_{gP})\\
+        \langle \mu(\widetilde{\lambda}_{gP}),u\rangle &=\iota_{u_{T(G/P)}}\alpha(\widetilde{\lambda}_{gP})\\
         &=\alpha_\lambda(u_{T(G/P)}(\widetilde{\lambda}_{gP}))\\
         &=\widetilde{\lambda}_{gP}(\pi_{*,\widetilde{\lambda}_{gP}}u_{T(G/P)}(\widetilde{\lambda}_{gP}))\\
         &=\widetilde{\lambda}_{gP}(u_{G/P}(gP))\\
@@ -555,7 +559,7 @@ We define
 \end{equation}
 We define $G\times_{B}\fr{b} = G\times \fr{b} / B$, where the $B$-action is defined by 
 $b\cdot(g,x) = (gb^{-1},\Ad_b(x))$. With this action, we have an isomorphism 
-\begin{equation}
+\begin{equation}\label{equation: isomorphism G x_B b to widetilde g}
     G\times_{B}\fr{b} \overset{\cong}{\to}\widetilde{\fr{g}}:(g,x)\mapsto (gB,\Ad_g(x)).
 \end{equation}
 In the same way, we have $\widetilde{\callN} \cong G\times_B\fr{n}$ where $\fr{n}=[\fr{b,\fr{b}}]$ is the nilradical 
@@ -646,5 +650,99 @@ Therefore $\dim\callN \leq \dim\fr{g} - \text{Rank}(\fr{g})=2\dim\fr{n}$.\qed
 \TODO proof
 
 \section{The steinberg Variety}
+Remeber the fiber product of algebraic varieties. If $f:X\to Z, g:Y\to Z$ are morphisms, then we define 
+$X\times_ZY = \{(x,y)\in X\times Y:f(x)=g(y)\}$. 
+
+The Steinberg variety is defined as the fibred product with respecto to $\mu:\widetilde{\callN}\to\callN$:
+\begin{equation}
+    Z = \widetilde{\callN}\times_\callN\widetilde{\callN}=\{(x,\fr{b}),(x^\prime,\fr{b}^\prime):x=x^\prime\}.
+\end{equation}
+\begin{center}
+    \textcolor{red}{The discussion below, about cotangent/conormal bundles, looks true even for symplectic algebraic varieties.}
+\end{center} 
+If $M_i,\;i=1,2$ are manifolds, then we have an isomorphism $T^*M_1\times T^*M_2\rightarrow T^*(M_1\times M_2)$, given by
+\begin{equation}
+T_p^*M_1\times T_1^*M_2 \ni (\theta_1,\theta_2)\mapsto p_{1 *,(p,q)}^*\theta_1 + p_{2 *,(p,q)}^*\theta_2.    
+\end{equation}
+where $p_i:T_p^*M_1\times T_1^*M_2\to T_p^*M_i$ are the projections.
+Under this isomorphism, the canonical simplectic form $\alpha\in\Omega^1(T^*(M_1\times M_2))$ goes to 
+$p_1^*\omega_1 + p_2^*\omega_2$, where $\omega_i\in\Omega^1(T^*M_i)$ are the canonical symmeplectic forms. Dually, we have the isomorphism
+
+\begin{equation}
+T(M_1\times M_2)\to TM_1\times TM_2: X\mapsto (p_{1*,(p,q)}X, p_{2*,(p,q)}X).    
+\end{equation}
+
+Now remember the definition of a conormal bundle. If $S\hookrightarrow M$ is an inclusion of a regular submanifold, then 
+the conormal bundle of $S$ with respecto to $M$ is defined as $T_S^*M = \{(x,\xi)\in T^*M:x\in S, \xi|_{T_xS}=0\}$. If we choose 
+an adapted chart $(U,x_1,\dots,x_n)$ with respect to $S$, so $S\cap U = \{x_{k+1}=0,\dots,x_n=0\}$, then 
+\begin{equation}
+    \begin{split}
+        &T(S\cap U)=\langle\frac{\partial}{\partial x_1},\dots,\frac{\partial}{\partial x_k}\rangle\\
+        &\text{Ann}(T(S\cap U)) = \langle dx_{k+1},\dots, dx_n\rangle\\
+        &T_{S}^*M \cap T^*U = \{\bar{x}_{k+1}=0,\dots,\bar{x}_n=0,\xi_{1}=0,\dots,\xi_k=0\}.
+    \end{split}
+\end{equation}
+Then we see that $\dim T_S^*M =n= \dim M$.
+
+\begin{center}
+    \textcolor{red}{In the proof below, we use an additional isomorphism
+    \begin{equation}
+        T^*\callB\times T^*\callB \to T^*\callB\times T^*\callB: (\theta_1,\theta_2)\mapsto (\theta_1,-\theta_2)
+    \end{equation}
+    to identify the Steinberg variety with the set 
+    \begin{equation}
+        Z=\{(x,\fr{b}),(x^\prime,\fr{b}^\prime): x = -x^\prime\}.
+    \end{equation}
+    }
+\end{center}
+
+\begin{dang}
+    \begin{theorem}
+        The Steinberg variety is the union of all conormal bundles of diagonal orbits $G\cdot(\fr{b}_1,\fr{b}_2)\subset \callB\times\callB$.
+    \end{theorem}
+\end{dang}
+Proof: First, we fix a Borel $\fr{b}$, so we identify $\widetilde{\callN}=\{(x,gB):\callN\times\callB:x\in \Ad_g(\fr{b})\}$ and 
+\begin{equation}
+    Z = \{(x,gB),(x^\prime,g^\prime B)\in\widetilde{\callN}\times\widetilde{\callN}: x = x^\prime\}.
+\end{equation}
+We have 
+\begin{equation}
+    T_{(\fr{b}_1,\fr{b}_2)}(\callB\times\callB) = \{u_{\callB\times\callB}(\fr{b}_1,\fr{b}_2):u\in\fr{g}\}.
+\end{equation}
+So, suppose that $\alpha\in T_{g_1B,g_2B}^*(\callB\times\callB)$ is tangent to $G\cdot (g_1B,g_2B)$ (here we are identifying 
+$G/B\cong\callB:gB\mapsto \Ad_g(\fr{b})$), then 
+\begin{equation}
+    \langle u_{\callB\times\callB}(g_1B,g_2B),\alpha\rangle = 0,;\forall u\in\fr{g}\quad(*).
+\end{equation}
+Now, using isomorphism~(\ref{equation: isomorphism G x_P b(perp) to T*(G/B)}), 
+we can write $\alpha = (\widetilde{\lambda}_{1, g_1B},\widetilde{\lambda}_{2,g_2B})$. Furthermore, since projections are equivariant maps, we have 
+$u_{\callB}(g_iB)=p_{i*,(g_1B,g_2B)}u_{\callB\times\callB}(g_1B,g_2B)$, so we can write 
+$u_{\callB\times\callB}(g_1B,g_2B)=(u_{\callB}(g_1B),u_{\callB}(g_2B))$ under the identification $T(\callB\times\callB)\cong T\callB\times T\callB$. 
+Now, equation $(*)$ turns out to be 
+\begin{eqnarray}
+    \langle \Ad_{g_1}^*\lambda_1, u\rangle + \langle\Ad_{g_2}^*\lambda_2,u\rangle = 0,\;\forall u\in\fr{g}
+\end{eqnarray}
+so $\Ad_{g_1}\lambda_1 = -\Ad_{g_2}\lambda_2$ and $\alpha \in Z$ (see equation~\ref{equation: isomorphism G x_B b to widetilde g}).\qed 
+
+\begin{remark}
+    We have a bijection $\{G-\text{diagonal orbits on }\callB\times\callB\}\to W:(\fr{b},\fr{b}^\prime)\mapsto w(\fr{b},\fr{b}^\prime)$. 
+    For example, if $G=SL_2$, then $G/B\cong\bbP^1:\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\mapsto (a:c)$. If we choose 
+    $T=\left\{\left(\begin{smallmatrix}a&0\\0&a^{-1}\end{smallmatrix}\right)\right\}$, then $W(T)/T=\{T,sT\}$ with 
+    $s=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Then the associated correspondence is 
+    \begin{equation}
+        \begin{split}
+            &[(1:0),(0:1)]\mapsto sT \quad (\text{because }s\cdot(1:0)=(0:1))\\
+            &[(1:0),(1:0)]\mapsto T
+        \end{split}
+    \end{equation}
+\end{remark}
+As a consquence, we have a decomposition 
+\begin{equation}
+    Z = \sqcup_{w\in W}T_{Y_w}^*(\callB\times\callB)
+\end{equation}
+into $\#W$ conormal bundles. It's a fact that $\overline{T_{Y_w}^*(\callB\times\callB)}$ are the irreducible components of $Z$. Therefore  
+$Z = \dim(\callB\times\callB) = 2\dim \fr{b} = \dim T^*\callB$.
+
+
 \section{Lagrangian constructio of the Weyl group}
 \section{Irreducible representations of the Weyl group}
